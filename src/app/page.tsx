@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Topbar from "@/components/layout/Topbar";
 
 export default function Home() {
@@ -6,100 +7,86 @@ export default function Home() {
       <Topbar title="דף הבית" />
       
       <main className="flex-1 p-6 overflow-auto">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           {/* Welcome section */}
-          <div className="text-center mb-8">
-            <h2 className="text-4xl font-bold text-blue-600 mb-4">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">
               ברוכים הבאים ל-SMT
             </h2>
-            <p className="text-lg text-gray-700">
+            <p className="text-base text-gray-600">
               מערכת פנימית לניהול הסעות לילדים עם צרכים מיוחדים
             </p>
           </div>
 
-          {/* Quick stats */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <div className="bg-white p-6 rounded-lg shadow border">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-600">0</div>
-                <div className="text-gray-600">ילדים רשומים</div>
-              </div>
+          {/* Metrics row */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div className="bg-white p-5 rounded-lg border border-gray-200">
+              <div className="text-3xl font-bold text-blue-600 mb-1">0</div>
+              <div className="text-sm text-gray-600">ילדים רשומים</div>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow border">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-600">0</div>
-                <div className="text-gray-600">שיבוצים היום</div>
-              </div>
+            <div className="bg-white p-5 rounded-lg border border-gray-200">
+              <div className="text-3xl font-bold text-green-600 mb-1">0</div>
+              <div className="text-sm text-gray-600">שיבוצים היום</div>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow border">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-orange-600">0</div>
-                <div className="text-gray-600">מוסדות</div>
-              </div>
+            <div className="bg-white p-5 rounded-lg border border-gray-200">
+              <div className="text-3xl font-bold text-orange-600 mb-1">0</div>
+              <div className="text-sm text-gray-600">מוסדות</div>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow border">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-600">0</div>
-                <div className="text-gray-600">מפקחים</div>
-              </div>
+            <div className="bg-white p-5 rounded-lg border border-gray-200">
+              <div className="text-3xl font-bold text-purple-600 mb-1">0</div>
+              <div className="text-sm text-gray-600">מפקחים</div>
             </div>
           </div>
 
-          {/* Navigation cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow border hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-4 mb-3">
-                <span className="text-2xl">👶</span>
-                <h3 className="text-lg font-semibold">ילדים</h3>
-              </div>
-              <p className="text-gray-600 mb-4">ניהול פרטי הילדים ומידע רגיש</p>
-              <div className="text-sm text-blue-600">לחץ על "ילדים" בתפריט →</div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow border hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-4 mb-3">
-                <span className="text-2xl">🚌</span>
-                <h3 className="text-lg font-semibold">שיבוצים</h3>
-              </div>
-              <p className="text-gray-600 mb-4">צפייה ביומן שיבוצים יומי</p>
-              <div className="text-sm text-blue-600">לחץ על "שיבוצים" בתפריט →</div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow border hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-4 mb-3">
-                <span className="text-2xl">🏫</span>
-                <h3 className="text-lg font-semibold">מוסדות</h3>
-              </div>
-              <p className="text-gray-600 mb-4">רשימת מוסדות חינוך ופרטיהם</p>
-              <div className="text-sm text-blue-600">לחץ על "מוסדות" בתפריט →</div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow border hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-4 mb-3">
-                <span className="text-2xl">👨‍👩‍👧‍👦</span>
-                <h3 className="text-lg font-semibold">הורים</h3>
-              </div>
-              <p className="text-gray-600 mb-4">ניהול פרטי ההורים וקשרי חירום</p>
-              <div className="text-sm text-blue-600">לחץ על "הורים" בתפריט →</div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow border hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-4 mb-3">
-                <span className="text-2xl">🤝</span>
-                <h3 className="text-lg font-semibold">מלווים</h3>
-              </div>
-              <p className="text-gray-600 mb-4">רשימת מלווים וילדים משויכים</p>
-              <div className="text-sm text-blue-600">לחץ על "מלווים" בתפריט →</div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow border hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-4 mb-3">
-                <span className="text-2xl">👮</span>
-                <h3 className="text-lg font-semibold">מפקחים</h3>
-              </div>
-              <p className="text-gray-600 mb-4">רשימת מפקחי האזור ופרטי קשר</p>
-              <div className="text-sm text-blue-600">לחץ על "מפקחים" בתפריט →</div>
-            </div>
+          {/* Quick links section */}
+          <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              קישורים מהירים
+            </h3>
+            <nav className="space-y-2">
+              <Link 
+                href="/children" 
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              >
+                <span className="text-gray-700 group-hover:text-blue-600">לילדים</span>
+                <svg 
+                  className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </Link>
+              <Link 
+                href="/assignments" 
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              >
+                <span className="text-gray-700 group-hover:text-blue-600">לשיבוצים</span>
+                <svg 
+                  className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </Link>
+              <Link 
+                href="/institutions" 
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              >
+                <span className="text-gray-700 group-hover:text-blue-600">למוסדות</span>
+                <svg 
+                  className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </Link>
+            </nav>
           </div>
         </div>
       </main>

@@ -9,7 +9,7 @@ SMT היא מערכת פנימית לצוות התפעול. אין אפליקצ�
 - **RTL מלא**: ממשק בעברית, סיידבר מימין, תוכן משמאל.  
 - **שדות מתקדמים**: נתונים לא יומיומיים ורגישים מסתתרים ב־Accordion סגור.  
 - **ללא Auth בשלב ראשון**: נוסיף בהמשך אחרי MVP יציב.  
-- **אין נהגים כטבלה בשלב ראשון**: שם נהג כשדה טקסט בשיבוץ.
+- **נהגים**: נוסף ממשק UI מלא. אינטגרציה עם DB תבוא בשלבים מאוחרים יותר.
 
 ## טכנולוגיות
 - Frontend: Next.js 14 (App Router) + TypeScript + Tailwind + shadcn/ui בהמשך.  
@@ -29,6 +29,8 @@ SMT היא מערכת פנימית לצוות התפעול. אין אפליקצ�
 - **Escorts**: first_name, last_name, phone.  
 - **Institutions**: name, type, letter_code, address, phone, subtype, contacts[].  
 - **Supervisors**: first_name, last_name, phone_mobile, phone_office, email, area, authority.  
+- **Drivers (נהגים)**: first_name, last_name, phone, phone_secondary, vehicle_type, vehicle_number, is_active, license_expiry, preferred_area, notes.  
+  - UI בלבד בשלב זה. אינטגרציה עם DB תתווסף בשלבים הבאים.
 - **Assignments**: date, slot (בוקר/צהריים), child_id, driver_name, pickup_time, dropoff_time, pickup_point, dropoff_point, status, notes.
 
 > שדות רגישים: `notes_sensitive`, `advanced_json.disability_notes`. לא מוצגים בטבלאות.
@@ -37,8 +39,9 @@ SMT היא מערכת פנימית לצוות התפעול. אין אפליקצ�
 - דף בית קצר.  
 - ילדים: רשימה + יצירה/עריכה.  
 - הורים, מלווים, מוסדות, מפקחים: Placeholder בשלב מוקדם.  
-- שיבוצים: תצוגת יום עם ברירת מחדל “היום” וטוגל “מחר”.  
-- “נשאר”: יתווסף אחרי שיש ילדים ושיבוצים.
+- נהגים: רשימה + יצירה (UI בלבד, `/drivers`, `/drivers/new`). שדות: פרופיל, רכב, סטטוס פעיל, שדות מתקדמים.  
+- שיבוצים: תצוגת יום עם ברירת מחדל "היום" וטוגל "מחר".  
+- "נשאר": יתווסף אחרי שיש ילדים ושיבוצים.
 
 ## כללי עבודה עם Cursor Agent
 - מדברים בשפה פשוטה. מבקשים שה־Agent יחשוב, לא רק יבצע.  
