@@ -1,16 +1,22 @@
 import Link from 'next/link';
 import Topbar from '@/components/layout/Topbar';
-import TableShell from '@/components/tables/TableShell';
+import { supabase } from '@/lib/supabase/server';
+import { ChildrenTable } from './ChildrenTable';
 
-const columns = [
-  { key: 'firstName', title: 'שם פרטי', width: '15%' },
-  { key: 'lastName', title: 'שם משפחה', width: '15%' },
-  { key: 'gender', title: 'מין', width: '10%' },
-  { key: 'phone', title: 'טלפון', width: '15%' },
-  { key: 'address', title: 'כתובת', width: '35%' },
-];
+export const revalidate = 0; // Always fetch fresh data
 
-export default function ChildrenPage() {
+export default async function ChildrenPage() {
+  const { data: children, error } = await supabase
+    .from('children')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching children:', error);
+  }
+
+  const childrenList = children || [];
+
   return (
     <>
       <Topbar 
@@ -25,7 +31,9 @@ export default function ChildrenPage() {
         <div className="mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-600">סה״כ: 0 ילדים רשומים</p>
+              <p className="text-gray-600">
+                סה״כ: {childrenList.length} {childrenList.length === 1 ? 'ילד' : 'ילדים'} רשומים
+              </p>
             </div>
             <Link
               href="/children/new"
@@ -36,7 +44,13 @@ export default function ChildrenPage() {
           </div>
         </div>
 
-        <TableShell columns={columns} showSkeletonRows={3} />
+        {error ? (
+          <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+            שגיאה בטעינת נתונים: {error.message}
+          </div>
+        ) : (
+          <ChildrenTable children={childrenList} />
+        )}
       </main>
     </>
   );
